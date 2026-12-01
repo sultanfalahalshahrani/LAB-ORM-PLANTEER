@@ -49,6 +49,18 @@
             <label for="{{ form.is_edible.id_for_label }}" class="form-check-label">Is edible</label>
         </div>
 
+        <div class="mb-4">
+            <label class="form-label">Native Countries</label>
+            <div class="countries-check">
+                {% for checkbox in form.countries %}
+                    <label class="country-option">
+                        {{ checkbox.tag }} {{ checkbox.choice_label }}
+                    </label>
+                {% endfor %}
+            </div>
+            {{ form.countries.errors }}
+        </div>
+
         <div class="d-flex gap-2">
             <button type="submit" class="btn btn-leaf px-4">{{ button }}</button>
             {% if plant %}

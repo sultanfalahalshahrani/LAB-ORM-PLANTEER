@@ -12,4 +12,5 @@ urlpatterns = [
     path("<int:plant_id>/update/", views.update_plant_view, name="update_plant_view"),
     path("<int:plant_id>/delete/", views.delete_plant_view, name="delete_plant_view"),
     path("<int:plant_id>/comments/add/", views.add_comment_view, name="add_comment_view"),
+        path("country/<int:country_id>/", views.country_detail_view, name="country_detail_view"),
 ]

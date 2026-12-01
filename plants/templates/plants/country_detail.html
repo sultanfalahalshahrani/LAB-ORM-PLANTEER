@@ -1,0 +1,25 @@
+{% extends "main/base.html" %}
+
+{% block title %}{{ country.name }}{% endblock %}
+
+{% block content %}
+
+<div class="country-header">
+    <img src="{{ country.flag.url }}" alt="{{ country.name }}" class="country-header-flag">
+    <div>
+        <h1 class="page-title mb-1">{{ country.name }}</h1>
+        <p class="results-count mb-0">{{ plants|length }} native plant{{ plants|length|pluralize }}</p>
+    </div>
+</div>
+
+<div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4 g-lg-5">
+    {% for plant in plants %}
+        <div class="col">
+            {% include "plants/partials/plant_card.html" %}
+        </div>
+    {% empty %}
+        <p class="col-12 text-muted">No plants for this country yet.</p>
+    {% endfor %}
+</div>
+
+{% endblock %}

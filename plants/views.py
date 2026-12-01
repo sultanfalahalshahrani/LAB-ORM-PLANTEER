@@ -1,8 +1,9 @@
 from django.http import HttpRequest
 from django.shortcuts import get_object_or_404, redirect, render
+from .models import Country, Plant
 
 from .forms import CommentForm, PlantForm
-from .models import Plant
+
 
 
 def all_plants_view(request: HttpRequest):
@@ -10,6 +11,7 @@ def all_plants_view(request: HttpRequest):
 
     category = request.GET.get("category", "")
     is_edible = request.GET.get("is_edible", "")
+    country = request.GET.get("country", "")
 
     if category:
         plants = plants.filter(category=category)
@@ -19,11 +21,16 @@ def all_plants_view(request: HttpRequest):
     elif is_edible == "no":
         plants = plants.filter(is_edible=False)
 
+    if country:
+        plants = plants.filter(countries=country)
+
     context = {
         "plants": plants,
         "categories": Plant.Category.choices,
         "selected_category": category,
         "selected_edible": is_edible,
+        "countries": Country.objects.all().order_by("name"),
+        "selected_country": country,
     }
     return render(request, "plants/all_plants.html", context)
 
@@ -102,3 +109,13 @@ def search_view(request: HttpRequest):
         plants = Plant.objects.none()
 
     return render(request, "plants/search.html", {"plants": plants, "query": query})
+
+def country_detail_view(request: HttpRequest, country_id: int):
+    country = get_object_or_404(Country, id=country_id)
+    plants = country.plants.all().order_by("-created_at")
+
+    context = {
+        "country": country,
+        "plants": plants,
+    }
+    return render(request, "plants/country_detail.html", context)

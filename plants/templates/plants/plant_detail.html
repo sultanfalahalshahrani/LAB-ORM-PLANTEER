@@ -21,6 +21,20 @@
             <p>{{ plant.used_for }}</p>
         </div>
 
+        <div class="detail-item">
+            <strong>Native To:</strong>
+            <div class="country-list">
+                {% for country in plant.countries.all %}
+                    <a href="{% url 'plants:country_detail_view' country.id %}" class="country-chip">
+                      <img src="{{ country.flag.url }}" alt="{{ country.name }}">
+                      {{ country.name }}
+                    </a>         
+                {% empty %}
+                    <span class="text-muted">No countries added.</span>
+                {% endfor %}
+            </div>
+        </div>
+
         <p class="detail-date">Added on {{ plant.created_at|date:"M j, Y" }}</p>
 
         <div class="d-flex gap-2">

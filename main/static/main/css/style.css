@@ -264,3 +264,35 @@ h1, h2, .hero-title, .page-title, .detail-title, .contact-title, .messages-title
     .form-page { padding: 20px; }
     .detail-card { padding: 12px; }
 }
+
+
+/* Countries */
+.countries-check {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+    gap: .4rem;
+    max-height: 220px;
+    overflow-y: auto;
+    padding: .75rem;
+    border: 1px solid var(--line);
+    border-radius: .75rem;
+    background: #fff;
+}
+.country-option { display: flex; align-items: center; gap: .4rem; cursor: pointer; }
+.country-list { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .4rem; }
+.country-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: .4rem;
+    padding: .3rem .75rem;
+    background: var(--sage);
+    border-radius: 999px;
+    color: var(--forest);
+    text-decoration: none;
+    font-size: .9rem;
+}
+.country-chip img { width: 22px; height: 15px; object-fit: cover; border-radius: 2px; }
+
+.country-chip:hover { background: var(--leaf); color: #fff; }
+.country-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; }
+.country-header-flag { width: 72px; height: 48px; object-fit: cover; border-radius: 6px; box-shadow: var(--shadow); }
